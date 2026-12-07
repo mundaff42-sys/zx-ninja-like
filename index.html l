@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX NINJA LIKE</title>
+<style>
+body {
+  background:#080b0a;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px 12px;
+}
+h1 {color:#00ff77;}
+.card {
+  background:#151c18;
+  padding:25px;
+  border-radius:18px;
+  max-width:380px;
+  margin:30px auto;
+}
+input,button {
+  width:90%;
+  padding:14px;
+  margin:10px;
+  border-radius:10px;
+  border:0;
+  box-sizing:border-box;
+}
+button {
+  background:#00e676;
+  font-weight:bold;
+  font-size:16px;
+}
+small {color:#aaa;}
+</style>
+</head>
+<body>
+<h1>⚡ ZX NINJA LIKE ⚡</h1>
+<p>FREE FIRE LIKE EXCHANGE</p>
+<div class="card">
+<h2>Player UID</h2>
+<input id="uid" placeholder="Enter Free Fire UID">
+<button onclick="sendRequest()">SUBMIT REQUEST</button>
+<p id="msg"></p>
+<small>Never share your Free Fire password.</small>
+</div>
+<script>
+function sendRequest(){
+ let uid=document.getElementById("uid").value.trim();
+ let msg=document.getElementById("msg");
+ if(!/^[0-9]{5,15}$/.test(uid)){
+ msg.innerText="Please enter a valid UID";
+ return;
+ }
+ msg.innerText="UID submitted locally: "+uid+
+ ". No likes have been sent yet.";
+}
+</script>
+</body>
+</html>
